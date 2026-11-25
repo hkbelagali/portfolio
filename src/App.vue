@@ -31,6 +31,13 @@ const lastUpdated = commitDate
 
 const publications = [
   {
+    title: 'Propaq: A Python package for Heisenberg Propagation',
+    authors: 'Hrishikesh Belagali, Ryan LaRose',
+    href: 'https://arxiv.org/abs/2609.07730',
+    reference: 'arXiv:2609.07730 · 2026',
+    status: 'Submitted to ACM Transactions on Software Engineering and Methodology.',
+  },
+  {
     title: 'Efficient classical simulation of large-scale unitary cluster Jastrow circuits',
     authors:
       'Hrishikesh Belagali, Thomas Van Camp, R. Pradeep, Sourin Das, Namit Anand, Ryan LaRose',
@@ -39,19 +46,27 @@ const publications = [
     status: 'Submitted to Physical Review Letters; revised manuscript under review.',
   },
   {
-    title: 'Propaq: A Python package for Heisenberg propagation',
-    authors: 'Hrishikesh Belagali, Ryan LaRose',
-    href: 'https://arxiv.org/abs/2609.07730',
-    reference: 'arXiv:2609.07730 · 2026',
-    status: 'Submitted to ACM Transactions on Software Engineering and Methodology.',
-  },
-  {
     title:
       'The Nanoscale Impact of Cyclopropane Fatty Acids and Hopanoids on Alcohol Tolerance in Clostridium acetobutylicum and Zymomonas mobilis',
     authors: 'Hrishikesh Belagali, Nitin Kumar Singh, Josh V. Vermaas',
     href: 'https://chemrxiv.org/doi/full/10.26434/chemrxiv.15004463/v1',
     reference: 'ChemRxiv · 2026',
     status: 'Submitted to The Journal of Physical Chemistry B; under revision.',
+  },
+  {
+    title: 'ffsim: faster simulation of fermionic quantum circuits',
+    authors:
+      'Kevin J. Sung, Inho Choi, Mirko Amico, Bartholomew Andrews, Esra Ayantuna, Hrishikesh Belagali, et al.',
+    href: 'https://arxiv.org/abs/2605.03123',
+    reference: 'arXiv:2605.03123 · 2026',
+    status: 'Accepted to Quantum.',
+  },
+  {
+    title:
+      'PDLP5-Mediated Water Entry into Plant Aquaporin PIP1;4 Is Disrupted under Oxidative Conditions',
+    authors: 'Nitin Kumar Singh, Hrishikesh Belagali, Josh V. Vermaas',
+    reference: 'Manuscript in preparation',
+    status: '',
   },
 ]
 
@@ -315,13 +330,16 @@ const software = [
         Preprints and manuscripts.
       </p>
       <ol class="publications-list">
-        <li v-for="paper in publications" :key="paper.href">
+        <li v-for="paper in publications" :key="paper.title">
           <p class="eyebrow">{{ paper.reference }}</p>
           <h3>
-            <a :href="paper.href">{{ paper.title }} <span aria-hidden="true">↗</span></a>
+            <a v-if="paper.href" :href="paper.href"
+              >{{ paper.title }} <span aria-hidden="true">↗</span></a
+            >
+            <template v-else>{{ paper.title }}</template>
           </h3>
           <p class="authors">{{ paper.authors }}</p>
-          <p class="publication-status">{{ paper.status }}</p>
+          <p v-if="paper.status" class="publication-status">{{ paper.status }}</p>
         </li>
       </ol>
     </section>
