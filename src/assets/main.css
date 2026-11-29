@@ -282,7 +282,7 @@ h3 a:hover {
   width: min(100%, 420px);
   height: auto;
   aspect-ratio: 1;
-  background: #111;
+  background: #fff;
   border-radius: 3px;
 }
 .simulation figcaption strong {
