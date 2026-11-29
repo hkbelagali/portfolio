@@ -31,44 +31,53 @@ const lastUpdated = commitDate
 
 const publications = [
   {
-    title: 'Propaq: A Python package for Heisenberg Propagation',
-    authors: 'Hrishikesh Belagali, Ryan LaRose',
-    href: 'https://arxiv.org/abs/2609.07730',
-    reference: 'arXiv:2609.07730 · 2026',
-    status: 'Submitted to ACM Transactions on Software Engineering and Methodology.',
+    category: 'Published',
+    title: 'ffsim: faster simulation of fermionic quantum circuits',
+    authors:
+      'Kevin J. Sung, Inho Choi, Mirko Amico, Bartholomew Andrews, Esra Ayantuna, Hrishikesh Belagali, et al.',
+    href: 'https://quantum-journal.org/papers/q-2026-11-27-2287/',
+    reference: 'Quantum 10, 2287 (2026)',
+    status: '',
   },
   {
+    category: 'Under Review',
     title: 'Efficient classical simulation of large-scale unitary cluster Jastrow circuits',
     authors:
       'Hrishikesh Belagali, Thomas Van Camp, R. Pradeep, Sourin Das, Namit Anand, Ryan LaRose',
     href: 'https://arxiv.org/abs/2607.21337',
     reference: 'arXiv:2607.21337 · 2026',
-    status: 'Submitted to Physical Review Letters; revised manuscript under review.',
+    status: 'Revised manuscript under review at Physical Review Letters.',
   },
   {
+    category: 'Preprints',
+    title: 'Propaq: A Python package for Heisenberg Propagation',
+    authors: 'Hrishikesh Belagali, Ryan LaRose',
+    href: 'https://arxiv.org/abs/2609.07730',
+    reference: 'arXiv:2609.07730 · 2026',
+    status: '',
+  },
+  {
+    category: 'Preprints',
     title:
       'The Nanoscale Impact of Cyclopropane Fatty Acids and Hopanoids on Alcohol Tolerance in Clostridium acetobutylicum and Zymomonas mobilis',
     authors: 'Hrishikesh Belagali, Nitin Kumar Singh, Josh V. Vermaas',
     href: 'https://chemrxiv.org/doi/full/10.26434/chemrxiv.15004463/v1',
-    reference: 'ChemRxiv · 2026',
-    status: 'Submitted to The Journal of Physical Chemistry B; under revision.',
+    reference: 'ChemRxiv:15004463 · 2026',
+    status: 'Revised manuscript in preparation for resubmission to The Journal of Physical Chemistry B.',
   },
   {
-    title: 'ffsim: faster simulation of fermionic quantum circuits',
-    authors:
-      'Kevin J. Sung, Inho Choi, Mirko Amico, Bartholomew Andrews, Esra Ayantuna, Hrishikesh Belagali, et al.',
-    href: 'https://arxiv.org/abs/2605.03123',
-    reference: 'arXiv:2605.03123 · 2026',
-    status: 'Accepted to Quantum.',
-  },
-  {
+    category: 'In Preparation',
     title:
       'PDLP5-Mediated Water Entry into Plant Aquaporin PIP1;4 Is Disrupted under Oxidative Conditions',
     authors: 'Nitin Kumar Singh, Hrishikesh Belagali, Josh V. Vermaas',
-    reference: 'Manuscript in preparation',
+    reference: '',
     status: '',
   },
 ]
+
+const publicationGroups = ['Published', 'Under Review', 'Preprints', 'In Preparation'].map(
+  (title) => ({ title, papers: publications.filter((paper) => paper.category === title) }),
+)
 
 const software = [
   {
@@ -326,22 +335,22 @@ const software = [
         <span class="section-number" aria-hidden="true">02</span>
         <h2 id="publications-title">Publications</h2>
       </div>
-      <p class="section-lead">
-        Preprints and manuscripts.
-      </p>
-      <ol class="publications-list">
-        <li v-for="paper in publications" :key="paper.title">
-          <p class="eyebrow">{{ paper.reference }}</p>
-          <h3>
-            <a v-if="paper.href" :href="paper.href"
-              >{{ paper.title }} <span aria-hidden="true">↗</span></a
-            >
-            <template v-else>{{ paper.title }}</template>
-          </h3>
-          <p class="authors">{{ paper.authors }}</p>
-          <p v-if="paper.status" class="publication-status">{{ paper.status }}</p>
-        </li>
-      </ol>
+      <div v-for="group in publicationGroups" :key="group.title" class="publication-group">
+        <h3>{{ group.title }}</h3>
+        <ol class="publications-list">
+          <li v-for="paper in group.papers" :key="paper.title">
+            <p v-if="paper.reference" class="eyebrow">{{ paper.reference }}</p>
+            <h4>
+              <a v-if="paper.href" :href="paper.href"
+                >{{ paper.title }} <span aria-hidden="true">↗</span></a
+              >
+              <template v-else>{{ paper.title }}</template>
+            </h4>
+            <p class="authors">{{ paper.authors }}</p>
+            <p v-if="paper.status" class="publication-status">{{ paper.status }}</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section id="software" class="section" aria-labelledby="software-title">
@@ -368,6 +377,10 @@ const software = [
         <div>
           <h3>Selected recognition</h3>
           <ul class="plain-list">
+            <li>
+              <strong>Hertz Fellowship · 2027 fellowship cycle</strong><br />First-round interviewee
+              (top 10% of applicants).
+            </li>
             <li>
               <strong
                 >First place, <a href="https://uuraf.msu.edu/uuraf">MSU UURAF</a> · 2026</strong

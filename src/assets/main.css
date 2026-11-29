@@ -308,12 +308,28 @@ h3 a:hover {
   list-style: none;
   padding: 0;
 }
+.publication-group {
+  margin-top: 2rem;
+}
+.publication-group > h3 {
+  margin-bottom: 0.75rem;
+}
 .publications-list li {
   padding: 1.5rem 0;
   border-top: 1px solid var(--border);
 }
-.publications-list h3 {
+.publications-list h4 {
   margin: 0.5rem 0 0.65rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+.publications-list h4 a {
+  text-decoration: none;
+}
+.publications-list h4 a:hover {
+  text-decoration: underline;
 }
 .authors {
   font-size: 0.88rem;
